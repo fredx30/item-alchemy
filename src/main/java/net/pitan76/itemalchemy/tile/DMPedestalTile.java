@@ -148,7 +148,7 @@ public class DMPedestalTile extends CompatBlockEntity implements ExtendBlockEnti
         this.storedStack = stack;
     }
 
-    public void setStackFromPacket(net.minecraft.item.ItemStack stack) {
+    public void setStackFromPacket(net.minecraft.world.item.ItemStack stack) {
         this.storedStack = ItemStack.of(stack);
     }
 
@@ -180,7 +180,7 @@ public class DMPedestalTile extends CompatBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public net.minecraft.nbt.NbtCompound toInitialChunkDataNbt(CompatRegistryLookup registryLookup) {
+    public net.minecraft.nbt.CompoundTag toInitialChunkDataNbt(CompatRegistryLookup registryLookup) {
         NbtCompound nbt = NbtCompound.of();
         writeNbtData(nbt, registryLookup);
         return nbt.toMinecraft();

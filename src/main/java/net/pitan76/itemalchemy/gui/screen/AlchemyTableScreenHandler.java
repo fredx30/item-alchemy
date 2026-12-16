@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.gui.screen;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.screen.ScreenHandlerType;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.api.PlayerRegisteredItemUtil;
 import net.pitan76.itemalchemy.data.ModState;
@@ -107,10 +107,10 @@ public class AlchemyTableScreenHandler extends SimpleScreenHandler {
         this.inventory = inventory;
     }
 
-    public ScreenHandlerType<?> type = null;
+    public MenuType<?> type = null;
     public boolean canUse = true;
 
-    public AlchemyTableScreenHandler(ScreenHandlerType type, CreateMenuEvent e, ICompatInventory inventory) {
+    public AlchemyTableScreenHandler(MenuType type, CreateMenuEvent e, ICompatInventory inventory) {
         super(type, e);
         this.type = type;
         this.inventory = inventory;

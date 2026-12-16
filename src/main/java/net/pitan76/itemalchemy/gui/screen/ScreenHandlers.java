@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.gui.screen;
 
-import net.minecraft.screen.ScreenHandlerType;
+import net.minecraft.world.inventory.MenuType;
 import net.pitan76.mcpitanlib.api.gui.ExtendedScreenHandlerTypeBuilder;
 import net.pitan76.mcpitanlib.api.gui.SimpleScreenHandlerTypeBuilder;
 
@@ -8,17 +8,17 @@ import static net.pitan76.itemalchemy.ItemAlchemy._id;
 import static net.pitan76.itemalchemy.ItemAlchemy.registry2;
 
 public class ScreenHandlers {
-    public static ScreenHandlerType<AlchemyTableScreenHandler> ALCHEMY_TABLE = new SimpleScreenHandlerTypeBuilder<>(AlchemyTableScreenHandler::new).build();
-    public static ScreenHandlerType<EMCCollectorScreenHandler> EMC_COLLECTOR = new ExtendedScreenHandlerTypeBuilder<>(EMCCollectorScreenHandler::new).build();
-    public static ScreenHandlerType<EMCCondenserScreenHandler> EMC_CONDENSER = new ExtendedScreenHandlerTypeBuilder<>(EMCCondenserScreenHandler::new).build();
-    public static ScreenHandlerType<EMCCondenserMK2ScreenHandler> EMC_CONDENSER_MK2 = new ExtendedScreenHandlerTypeBuilder<>(EMCCondenserMK2ScreenHandler::new).build();
+    public static MenuType<AlchemyTableScreenHandler> ALCHEMY_TABLE = new SimpleScreenHandlerTypeBuilder<>(AlchemyTableScreenHandler::new).build();
+    public static MenuType<EMCCollectorScreenHandler> EMC_COLLECTOR = new ExtendedScreenHandlerTypeBuilder<>(EMCCollectorScreenHandler::new).build();
+    public static MenuType<EMCCondenserScreenHandler> EMC_CONDENSER = new ExtendedScreenHandlerTypeBuilder<>(EMCCondenserScreenHandler::new).build();
+    public static MenuType<EMCCondenserMK2ScreenHandler> EMC_CONDENSER_MK2 = new ExtendedScreenHandlerTypeBuilder<>(EMCCondenserMK2ScreenHandler::new).build();
 
-    public static ScreenHandlerType<AlchemyChestScreenHandler> ALCHEMY_CHEST = new SimpleScreenHandlerTypeBuilder<>(AlchemyChestScreenHandler::new).build();
+    public static MenuType<AlchemyChestScreenHandler> ALCHEMY_CHEST = new SimpleScreenHandlerTypeBuilder<>(AlchemyChestScreenHandler::new).build();
 
-    public static ScreenHandlerType<EMCImporterScreenHandler> EMC_IMPORTER = new ExtendedScreenHandlerTypeBuilder<>(EMCImporterScreenHandler::new).build();
-    public static ScreenHandlerType<EMCExporterScreenHandler> EMC_EXPORTER = new ExtendedScreenHandlerTypeBuilder<>(EMCExporterScreenHandler::new).build();
+    public static MenuType<EMCImporterScreenHandler> EMC_IMPORTER = new ExtendedScreenHandlerTypeBuilder<>(EMCImporterScreenHandler::new).build();
+    public static MenuType<EMCExporterScreenHandler> EMC_EXPORTER = new ExtendedScreenHandlerTypeBuilder<>(EMCExporterScreenHandler::new).build();
 
-    public static ScreenHandlerType<EMCBatteryScreenHandler> EMC_BATTERY = new ExtendedScreenHandlerTypeBuilder<>(EMCBatteryScreenHandler::new).build();
+    public static MenuType<EMCBatteryScreenHandler> EMC_BATTERY = new ExtendedScreenHandlerTypeBuilder<>(EMCBatteryScreenHandler::new).build();
 
     public static void init() {
         registry2.registerScreenHandlerType(_id("alchemy_table"), () -> ALCHEMY_TABLE);

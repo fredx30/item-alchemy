@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.block;
 
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.text.Text;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.item.Wrench;
 import net.pitan76.itemalchemy.tile.EMCBatteryTile;
 import net.pitan76.itemalchemy.tile.Tiles;
@@ -25,7 +25,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class EMCBattery extends EMCRepeater implements ExtendBlockEntityProvider, IUseableWrench {
     public static DirectionProperty FACING = CompatProperties.HORIZONTAL_FACING;
-    public static final Text TITLE = TextUtil.translatable("container.itemalchemy.emc_battery");
+    public static final Component TITLE = TextUtil.translatable("container.itemalchemy.emc_battery");
 
     public long maxEMC = 100_000;
 
@@ -46,7 +46,7 @@ public class EMCBattery extends EMCRepeater implements ExtendBlockEntityProvider
     }
 
     public EMCBattery(CompatIdentifier id) {
-        this(CompatibleBlockSettings.copy(id, net.minecraft.block.Blocks.STONE).mapColor(CompatMapColor.DIAMOND_BLUE).strength(2f, 7.0f));
+        this(CompatibleBlockSettings.copy(id, net.minecraft.world.level.block.Blocks.STONE).mapColor(CompatMapColor.DIAMOND_BLUE).strength(2f, 7.0f));
     }
 
     public EMCBattery(CompatIdentifier id, long maxEMC) {
@@ -93,7 +93,7 @@ public class EMCBattery extends EMCRepeater implements ExtendBlockEntityProvider
     }
 
     @Override
-    public Text getScreenTitle() {
+    public Component getScreenTitle() {
         return TITLE;
     }
 

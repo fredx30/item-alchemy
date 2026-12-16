@@ -1,9 +1,9 @@
 package net.pitan76.itemalchemy.block;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.text.Text;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.item.Wrench;
 import net.pitan76.itemalchemy.tile.EMCExporterTile;
 import net.pitan76.itemalchemy.tile.Tiles;
@@ -22,7 +22,7 @@ import net.pitan76.mcpitanlib.midohra.block.MCBlocks;
 import org.jetbrains.annotations.Nullable;
 
 public class EMCExporter extends CompatBlock implements ExtendBlockEntityProvider, IUseableWrench {
-    private static final Text TITLE = TextUtil.translatable("container.itemalchemy.emc_exporter");
+    private static final Component TITLE = TextUtil.translatable("container.itemalchemy.emc_exporter");
 
     protected CompatMapCodec<? extends Block> CODEC = CompatBlockMapCodecUtil.createCodec(EMCExporter::new);
 
@@ -71,7 +71,7 @@ public class EMCExporter extends CompatBlock implements ExtendBlockEntityProvide
 
     @Nullable
     @Override
-    public Text getScreenTitle() {
+    public Component getScreenTitle() {
         return TITLE;
     }
 

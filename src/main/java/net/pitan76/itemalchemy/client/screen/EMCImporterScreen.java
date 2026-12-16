@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.client.screen;
 
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.text.Text;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.gui.screen.EMCImporterScreenHandler;
 import net.pitan76.mcpitanlib.api.client.gui.screen.CompatInventoryScreen;
 import net.pitan76.mcpitanlib.api.client.render.handledscreen.DrawBackgroundArgs;
@@ -14,11 +14,11 @@ import net.pitan76.mcpitanlib.api.util.client.ScreenUtil;
 import static net.pitan76.itemalchemy.ItemAlchemy._id;
 
 public class EMCImporterScreen extends CompatInventoryScreen<EMCImporterScreenHandler> {
-    public PlayerInventory playerInventory;
+    public Inventory playerInventory;
 
     EMCImporterScreenHandler screenHandler;
 
-    public EMCImporterScreen(EMCImporterScreenHandler handler, PlayerInventory inventory, Text title) {
+    public EMCImporterScreen(EMCImporterScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
         this.playerInventory = inventory;
         setBackgroundWidth(176);
@@ -45,7 +45,7 @@ public class EMCImporterScreen extends CompatInventoryScreen<EMCImporterScreenHa
         drawText(args.drawObjectDM, getPlayerInvTitle(), getPlayerInvTitleX(), 90, 4210752);
 
         if (screenHandler.ownerName != null && !screenHandler.ownerName.isEmpty()) {
-            Text owner = TextUtil.translatable("text.itemalchemy.owner", screenHandler.ownerName);
+            Component owner = TextUtil.translatable("text.itemalchemy.owner", screenHandler.ownerName);
             drawText(args.drawObjectDM, owner, backgroundWidth - 10 - ScreenUtil.getWidth(owner), 90, 4210752);
         }
         //super.drawForegroundOverride(args);

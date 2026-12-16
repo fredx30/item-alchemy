@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.network;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.gui.screen.AlchemyTableScreenHandler;
 import net.pitan76.itemalchemy.item.AlchemicalToolMode;
 import net.pitan76.itemalchemy.item.IArmorEffect;

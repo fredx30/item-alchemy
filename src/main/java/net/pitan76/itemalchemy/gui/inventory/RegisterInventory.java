@@ -25,7 +25,7 @@ public class RegisterInventory extends CompatInventory {
     }
 
     @Override
-    public void setStack(int slot, net.minecraft.item.ItemStack _stack) {
+    public void setStack(int slot, net.minecraft.world.item.ItemStack _stack) {
         ItemStack stack = ItemStack.of(_stack);
         if (!stack.isEmpty()) {
 

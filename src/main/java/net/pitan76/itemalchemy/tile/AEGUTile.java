@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.tile;
 
 import net.pitan76.itemalchemy.util.TileUtils;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.block.AEGUBlock;
 import net.pitan76.mcpitanlib.api.event.block.TileCreateEvent;
 import net.pitan76.mcpitanlib.api.event.tile.TileTickEvent;
@@ -162,7 +162,7 @@ public class AEGUTile extends CompatBlockEntity implements ExtendBlockEntityTick
     }
 
     @Override
-    public boolean canPlayerUse(PlayerEntity player) {
+    public boolean canPlayerUse(Player player) {
         return getNearEMCCondenser().map(tile -> tile.canPlayerUse(player)).orElse(false);
     }
 

@@ -2,7 +2,7 @@ package net.pitan76.itemalchemy.item;
 
 import java.util.List;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.sound.Sounds;
 import net.pitan76.itemalchemy.util.ItemCharge;
 import net.pitan76.itemalchemy.util.ItemUtils;
@@ -42,7 +42,7 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
         exchange_map.put(target, replace);
     }
 
-    public static void addExchangeInMap(net.minecraft.block.Block target, net.minecraft.block.Block replace) {
+    public static void addExchangeInMap(net.minecraft.world.level.block.Block target, net.minecraft.world.level.block.Block replace) {
         addExchangeInMap(BlockWrapper.of(target), BlockWrapper.of(replace));
     }
 
@@ -56,7 +56,7 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
         return false;
     }
 
-    public static boolean addExchangeInMap(net.minecraft.util.Identifier target, net.minecraft.util.Identifier replace) {
+    public static boolean addExchangeInMap(net.minecraft.resources.Identifier target, net.minecraft.resources.Identifier replace) {
         return addExchangeInMap(CompatIdentifier.fromMinecraft(target), CompatIdentifier.fromMinecraft(replace));
     }
 
@@ -69,7 +69,7 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
         return true;
     }
 
-    public static boolean addShiftExchangeInMap(net.minecraft.block.Block target, net.minecraft.block.Block replace) {
+    public static boolean addShiftExchangeInMap(net.minecraft.world.level.block.Block target, net.minecraft.world.level.block.Block replace) {
         return addShiftExchangeInMap(BlockWrapper.of(target), BlockWrapper.of(replace));
     }
 
@@ -202,7 +202,7 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
             withPropertiesOfSearched = true;
             for (String name : new String[] {"withPropertiesOf", "method_34725", "getStateWithProperties"}) {
                 try {
-                    withPropertiesOf = net.minecraft.block.Block.class.getMethod(name, net.minecraft.block.BlockState.class);
+                    withPropertiesOf = net.minecraft.world.level.block.Block.class.getMethod(name, net.minecraft.world.level.block.state.BlockState.class);
                     break;
                 } catch (NoSuchMethodException ignored) {
                 }
@@ -211,13 +211,13 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
         if (withPropertiesOf == null) return newState;
 
         try {
-            return BlockState.of((net.minecraft.block.BlockState) withPropertiesOf.invoke(newState.getBlock().get(), oldState.toMinecraft()));
+            return BlockState.of((net.minecraft.world.level.block.state.BlockState) withPropertiesOf.invoke(newState.getBlock().get(), oldState.toMinecraft()));
         } catch (ReflectiveOperationException | RuntimeException e) {
             return newState;
         }
     }
 
-    public void exchangeBlock(net.minecraft.world.World world, net.minecraft.util.math.BlockPos blockPos, net.minecraft.block.BlockState newBlockState, net.minecraft.block.BlockState blockState) {
+    public void exchangeBlock(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos blockPos, net.minecraft.world.level.block.state.BlockState newBlockState, net.minecraft.world.level.block.state.BlockState blockState) {
         exchangeBlock(World.of(world), BlockPos.of(blockPos), BlockState.of(newBlockState), BlockState.of(blockState));
     }
 
@@ -237,7 +237,7 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
     }
 
     @Nullable
-    public static net.minecraft.block.Block getExchangeBlock(net.minecraft.block.Block target, boolean isSneaking) {
+    public static net.minecraft.world.level.block.Block getExchangeBlock(net.minecraft.world.level.block.Block target, boolean isSneaking) {
         return getExchangeBlock(BlockWrapper.of(target), isSneaking).get();
     }
 
@@ -255,7 +255,7 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
         return null;
     }
 
-    public static boolean isExchange(net.minecraft.block.Block block) {
+    public static boolean isExchange(net.minecraft.world.level.block.Block block) {
         return isExchange(BlockWrapper.of(block));
     }
 

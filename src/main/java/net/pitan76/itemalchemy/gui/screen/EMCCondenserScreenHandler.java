@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.gui.screen;
 
 import net.pitan76.itemalchemy.util.MenuUtils;
-import net.minecraft.screen.ScreenHandlerType;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.gui.slot.CondenserStorageSlot;
 import net.pitan76.itemalchemy.gui.slot.TargetSlot;
@@ -36,7 +36,7 @@ public class EMCCondenserScreenHandler extends ExtendedScreenHandler {
         this(ScreenHandlers.EMC_CONDENSER, e, new CompatInventory(92), buf);
     }
 
-    public EMCCondenserScreenHandler(ScreenHandlerType<?> type, CreateMenuEvent e, ICompatInventory inventory, PacketByteBuf buf) {
+    public EMCCondenserScreenHandler(MenuType<?> type, CreateMenuEvent e, ICompatInventory inventory, PacketByteBuf buf) {
         this(type, e, null, inventory, ItemStack.EMPTY);
         int x, y, z;
         x = buf.readInt();
@@ -55,7 +55,7 @@ public class EMCCondenserScreenHandler extends ExtendedScreenHandler {
         this(ScreenHandlers.EMC_CONDENSER, e, tile, inventory, targetStack);
     }
 
-    public EMCCondenserScreenHandler(ScreenHandlerType<?> type, CreateMenuEvent e, @Nullable EMCCondenserTile tile, ICompatInventory inventory, ItemStack targetStack) {
+    public EMCCondenserScreenHandler(MenuType<?> type, CreateMenuEvent e, @Nullable EMCCondenserTile tile, ICompatInventory inventory, ItemStack targetStack) {
         super(type, e.syncId);
 
         this.inventory = inventory;
@@ -108,7 +108,7 @@ public class EMCCondenserScreenHandler extends ExtendedScreenHandler {
     }
 
     @Override
-    public net.minecraft.item.ItemStack quickMoveOverride(Player player, int index) {
+    public net.minecraft.world.item.ItemStack quickMoveOverride(Player player, int index) {
         Slot slot = callGetSlot(index);
         Slot targetSlot = callGetSlot(36);
 

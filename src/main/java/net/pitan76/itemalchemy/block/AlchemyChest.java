@@ -1,9 +1,9 @@
 package net.pitan76.itemalchemy.block;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.text.Text;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.item.Wrench;
 import net.pitan76.itemalchemy.tile.AlchemyChestTile;
 import net.pitan76.itemalchemy.tile.Tiles;
@@ -29,7 +29,7 @@ import org.jetbrains.annotations.Nullable;
 public class AlchemyChest extends CompatBlock implements ExtendBlockEntityProvider, IUseableWrench {
     public static DirectionProperty FACING = CompatProperties.HORIZONTAL_FACING;
 
-    private static final Text TITLE = TextUtil.translatable("block.itemalchemy.alchemy_chest");
+    private static final Component TITLE = TextUtil.translatable("block.itemalchemy.alchemy_chest");
 
     protected CompatMapCodec<? extends Block> CODEC = CompatBlockMapCodecUtil.createCodec(AlchemyChest::new);
 
@@ -65,7 +65,7 @@ public class AlchemyChest extends CompatBlock implements ExtendBlockEntityProvid
     }
 
     public AlchemyChest(CompatIdentifier id) {
-        this(CompatibleBlockSettings.copy(id, net.minecraft.block.Blocks.STONE).mapColor(CompatMapColor.YELLOW).strength(2f, 7.0f));
+        this(CompatibleBlockSettings.copy(id, net.minecraft.world.level.block.Blocks.STONE).mapColor(CompatMapColor.YELLOW).strength(2f, 7.0f));
     }
 
     @Override
@@ -85,7 +85,7 @@ public class AlchemyChest extends CompatBlock implements ExtendBlockEntityProvid
 
     @Nullable
     @Override
-    public Text getScreenTitle() {
+    public Component getScreenTitle() {
         return TITLE;
     }
 

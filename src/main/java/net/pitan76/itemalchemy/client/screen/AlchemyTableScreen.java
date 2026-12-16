@@ -1,10 +1,10 @@
 package net.pitan76.itemalchemy.client.screen;
 
-import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.item.Item;
-import net.minecraft.network.PacketByteBuf;
-import net.minecraft.text.Text;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.api.PlayerRegisteredItemUtil;
 import net.pitan76.itemalchemy.gui.screen.AlchemyTableScreenHandler;
@@ -29,10 +29,10 @@ import java.util.List;
 import static net.pitan76.itemalchemy.ItemAlchemy._id;
 
 public class AlchemyTableScreen extends CompatInventoryScreen<AlchemyTableScreenHandler> {
-    public PlayerInventory playerInventory;
-    public TextFieldWidget searchBox;
+    public Inventory playerInventory;
+    public EditBox searchBox;
 
-    public AlchemyTableScreen(AlchemyTableScreenHandler handler, PlayerInventory inventory, Text title) {
+    public AlchemyTableScreen(AlchemyTableScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
         ScreenUtil.setPassEvents(this, false);
 
@@ -86,7 +86,7 @@ public class AlchemyTableScreen extends CompatInventoryScreen<AlchemyTableScreen
             }
         }
 
-        PacketByteBuf buf = PacketByteUtil.create();
+        FriendlyByteBuf buf = PacketByteUtil.create();
 
         PacketByteUtil.writeString(buf, TextFieldUtil.getText(searchBox));
         PacketByteUtil.writeNbt(buf, translations);
@@ -126,7 +126,7 @@ public class AlchemyTableScreen extends CompatInventoryScreen<AlchemyTableScreen
             screenHandler.prevExtractSlots();
 
             // サーバーに送信
-            PacketByteBuf buf = PacketByteUtil.create();
+            FriendlyByteBuf buf = PacketByteUtil.create();
             NbtCompound nbt = NbtCompound.of();
             nbt.putInt("control", 0);
             PacketByteUtil.writeNbt(buf, nbt);
@@ -138,7 +138,7 @@ public class AlchemyTableScreen extends CompatInventoryScreen<AlchemyTableScreen
             AlchemyTableScreenHandler screenHandler = getScreenHandlerOverride();
             screenHandler.nextExtractSlots();
 
-            PacketByteBuf buf = PacketByteUtil.create();
+            FriendlyByteBuf buf = PacketByteUtil.create();
             NbtCompound nbt = NbtCompound.of();
             nbt.putInt("control", 1);
             PacketByteUtil.writeNbt(buf, nbt);

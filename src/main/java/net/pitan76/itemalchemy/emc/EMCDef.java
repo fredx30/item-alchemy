@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.emc;
 
-import net.minecraft.item.Item;
-import net.minecraft.util.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.resources.Identifier;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.mcpitanlib.api.tag.TagKey;
 import net.pitan76.mcpitanlib.api.util.CompatIdentifier;

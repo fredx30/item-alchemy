@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.tile;
 
-import net.minecraft.screen.ScreenHandler;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.util.ItemUtils;
 import net.pitan76.itemalchemy.ItemAlchemy;
@@ -52,7 +52,7 @@ public class EMCCondenserMK2Tile extends EMCCondenserTile {
 
     @Override
     @Nullable
-    public ScreenHandler createMenu(CreateMenuEvent e) {
+    public AbstractContainerMenu createMenu(CreateMenuEvent e) {
         return new EMCCondenserMK2ScreenHandler(e, this, InventoryWrapper.of(this), getTargetStack());
     }
 

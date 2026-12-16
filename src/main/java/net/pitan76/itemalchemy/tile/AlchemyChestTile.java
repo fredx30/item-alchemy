@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.tile;
 
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.text.Text;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.gui.screen.AlchemyChestScreenHandler;
 import net.pitan76.mcpitanlib.api.event.block.TileCreateEvent;
 import net.pitan76.mcpitanlib.api.event.container.factory.DisplayNameArgs;
@@ -43,7 +43,7 @@ public class AlchemyChestTile extends CompatBlockEntity implements VanillaStyleS
     }
 
     @Nullable
-    public ScreenHandler createMenu(CreateMenuEvent e) {
+    public AbstractContainerMenu createMenu(CreateMenuEvent e) {
         return new AlchemyChestScreenHandler(e, this, getItems().toCompatInventory());
     }
 
@@ -62,7 +62,7 @@ public class AlchemyChestTile extends CompatBlockEntity implements VanillaStyleS
     }
 
     @Override
-    public Text getDisplayName(DisplayNameArgs args) {
+    public Component getDisplayName(DisplayNameArgs args) {
         return TextUtil.translatable("block.itemalchemy.alchemy_chest");
     }
 }

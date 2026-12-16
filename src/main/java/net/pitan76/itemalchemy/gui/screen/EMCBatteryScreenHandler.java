@@ -1,9 +1,9 @@
 package net.pitan76.itemalchemy.gui.screen;
 
 import net.pitan76.itemalchemy.util.MenuUtils;
-import net.minecraft.item.ItemStack;
-import net.minecraft.screen.ScreenHandlerType;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.pitan76.itemalchemy.tile.EMCBatteryTile;
 import net.pitan76.mcpitanlib.api.entity.Player;
 import net.pitan76.mcpitanlib.api.gui.ExtendedScreenHandler;
@@ -42,7 +42,7 @@ public class EMCBatteryScreenHandler extends ExtendedScreenHandler {
         this(ScreenHandlers.EMC_BATTERY, e, tile, inventory);
     }
 
-    public EMCBatteryScreenHandler(ScreenHandlerType<?> type, CreateMenuEvent e, @Nullable EMCBatteryTile tile, ICompatInventory inventory) {
+    public EMCBatteryScreenHandler(MenuType<?> type, CreateMenuEvent e, @Nullable EMCBatteryTile tile, ICompatInventory inventory) {
         super(type, e.syncId);
 
         this.inventory = inventory;

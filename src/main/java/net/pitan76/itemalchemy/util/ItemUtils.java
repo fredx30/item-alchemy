@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.util;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
 import net.pitan76.itemalchemy.ItemAlchemy;
 import net.pitan76.mcpitanlib.api.util.BlockEntityDataUtil;
 import net.pitan76.mcpitanlib.api.util.CustomDataUtil;
@@ -81,7 +81,7 @@ public class ItemUtils {
         if (!isItemChargeable(stack))
             return MIN_CHARGE_VALUE;
 
-        NbtCompound nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
+        CompoundTag nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
 
         if (!NbtUtil.has(nbt, CHARGE_COMPONENT_KEY)) {
             setCharge(stack, MIN_CHARGE_VALUE);
@@ -114,7 +114,7 @@ public class ItemUtils {
         // Needed as method is under Guava beta right now.
         charge = constrainToRange(charge, MIN_CHARGE_VALUE, MAX_CHARGE_VALUE);
 
-        NbtCompound nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
+        CompoundTag nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
 
         int oldCharge = NbtUtil.has(nbt, CHARGE_COMPONENT_KEY) ? NbtUtil.getInt(nbt, CHARGE_COMPONENT_KEY) : -1;
         NbtUtil.set(nbt, CHARGE_COMPONENT_KEY, charge);
@@ -140,7 +140,7 @@ public class ItemUtils {
         int max = getMaxCharge(stack);
         if (!isItemChargeable(stack)) return max;
 
-        NbtCompound nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
+        CompoundTag nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
         if (!NbtUtil.has(nbt, TARGET_CHARGE_COMPONENT_KEY)) return max;
 
         return constrainToRange(NbtUtil.getInt(nbt, TARGET_CHARGE_COMPONENT_KEY), MIN_CHARGE_VALUE, max);
@@ -161,7 +161,7 @@ public class ItemUtils {
 
         targetCharge = constrainToRange(targetCharge, MIN_CHARGE_VALUE, getMaxCharge(stack));
 
-        NbtCompound nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
+        CompoundTag nbt = CustomDataUtil.get(stack, ItemAlchemy.MOD_ID);
         NbtUtil.set(nbt, TARGET_CHARGE_COMPONENT_KEY, targetCharge);
         CustomDataUtil.set(stack, ItemAlchemy.MOD_ID, nbt);
     }

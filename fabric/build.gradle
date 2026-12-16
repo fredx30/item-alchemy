@@ -1,0 +1,50 @@
+apply plugin: "com.gradleup.shadow"
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+configurations {
+    common { canBeResolved = true; canBeConsumed = false }
+    shadowCommon { canBeResolved = true; canBeConsumed = false }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ["$rootDir/src/main/java"]
+            include "net/pitan76/itemalchemy/FabricMain.java"
+        }
+        resources {
+            srcDirs = ["$rootDir/src/main/resources"]
+            include "fabric.mod.json"
+        }
+    }
+}
+
+dependencies {
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    implementation "maven.modrinth:mcpitanlibarch:${rootProject.mcpitanlib_version}-fabric-${rootProject.minecraft_version}"
+
+    common(project(path: ":common")) { transitive false }
+    shadowCommon(project(path: ":common", configuration: "transformProductionFabric")) { transitive false }
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") { expand "version": project.version }
+}
+
+shadowJar {
+    exclude "architectury.common.json"
+    configurations = [project.configurations.shadowCommon]
+    archiveClassifier.set(null)
+}
+
+jar { archiveClassifier.set("dev") }
+build.dependsOn shadowJar

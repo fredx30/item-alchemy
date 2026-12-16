@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.tile;
 
 import net.pitan76.itemalchemy.util.TileUtils;
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.text.Text;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.config.ItemAlchemyConfig;
 import net.pitan76.itemalchemy.data.TeamState;
@@ -52,7 +52,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public net.minecraft.nbt.NbtCompound toInitialChunkDataNbt(CompatRegistryLookup registryLookup) {
+    public net.minecraft.nbt.CompoundTag toInitialChunkDataNbt(CompatRegistryLookup registryLookup) {
         NbtCompound nbt = NbtCompound.of();
         NbtCompound filterNbt = NbtCompound.of();
 
@@ -107,7 +107,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Nullable
-    public ScreenHandler createMenu(CreateMenuEvent e) {
+    public AbstractContainerMenu createMenu(CreateMenuEvent e) {
         IInventory filterInventory = () -> this.filter;
         return new EMCExporterScreenHandler(e, this, InventoryWrapper.of(filterInventory));
     }
@@ -135,7 +135,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public net.minecraft.item.ItemStack removeStack(int slot, int count) {
+    public net.minecraft.world.item.ItemStack removeStack(int slot, int count) {
         // hand out only what the team can pay for, and charge exactly what is handed out
         if (slot < 0 || slot >= filter.size() || count <= 0) return ItemStackUtil.empty();
         java.util.Optional<TeamState> team = getTeamState();
@@ -159,7 +159,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public void setStack(int slot, net.minecraft.item.ItemStack stack) {
+    public void setStack(int slot, net.minecraft.world.item.ItemStack stack) {
         // the slots are virtual (getItems() is rebuilt on every call): writing to them only deleted the item
     }
 
@@ -224,7 +224,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public Text getDisplayName(DisplayNameArgs args) {
+    public Component getDisplayName(DisplayNameArgs args) {
         return TextUtil.translatable("block.itemalchemy.emc_exporter");
     }
 

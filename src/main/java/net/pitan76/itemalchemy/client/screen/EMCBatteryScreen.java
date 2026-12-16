@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.client.screen;
 
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.text.Text;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.gui.screen.EMCBatteryScreenHandler;
 import net.pitan76.mcpitanlib.api.client.gui.screen.CompatInventoryScreen;
 import net.pitan76.mcpitanlib.api.client.render.handledscreen.DrawBackgroundArgs;
@@ -14,11 +14,11 @@ import net.pitan76.mcpitanlib.api.util.client.ScreenUtil;
 import static net.pitan76.itemalchemy.ItemAlchemy._id;
 
 public class EMCBatteryScreen extends CompatInventoryScreen<EMCBatteryScreenHandler> {
-    public PlayerInventory playerInventory;
+    public Inventory playerInventory;
 
     EMCBatteryScreenHandler screenHandler;
 
-    public EMCBatteryScreen(EMCBatteryScreenHandler handler, PlayerInventory inventory, Text title) {
+    public EMCBatteryScreen(EMCBatteryScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
         this.playerInventory = inventory;
         setBackgroundWidth(208);
@@ -44,13 +44,13 @@ public class EMCBatteryScreen extends CompatInventoryScreen<EMCBatteryScreenHand
         drawText(args.drawObjectDM, callGetTitle(), getTitleX(), 6, 4210752);
         drawText(args.drawObjectDM, getPlayerInvTitle(), getPlayerInvTitleX() + 16, 73, 4210752);
 
-        Text storedEmcText = TextUtil.literal(String.format("%,d", screenHandler.storedEMC));
+        Component storedEmcText = TextUtil.literal(String.format("%,d", screenHandler.storedEMC));
         drawText(args.drawObjectDM, storedEmcText, 103 - ScreenUtil.getWidth(storedEmcText) / 2, 50, 4210752);
 
-        Text inputChargeItemEmcText = TextUtil.literal("0");
+        Component inputChargeItemEmcText = TextUtil.literal("0");
         drawText(args.drawObjectDM, inputChargeItemEmcText, 16, 66, 4210752);
 
-        Text outputChargeItemEmcText = TextUtil.literal("0");
+        Component outputChargeItemEmcText = TextUtil.literal("0");
         drawText(args.drawObjectDM, outputChargeItemEmcText, 161, 66, 4210752);
     }
 

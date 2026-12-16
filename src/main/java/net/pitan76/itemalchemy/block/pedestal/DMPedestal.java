@@ -1,9 +1,9 @@
 package net.pitan76.itemalchemy.block.pedestal;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.util.shape.VoxelShape;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.pitan76.itemalchemy.item.BlackHoleBand;
 import net.pitan76.itemalchemy.tile.DMPedestalTile;
 import net.pitan76.itemalchemy.tile.Tiles;

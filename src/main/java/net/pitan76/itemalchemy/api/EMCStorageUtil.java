@@ -140,12 +140,12 @@ public class EMCStorageUtil {
         return transferAllEMC(emcStorage, false);
     }
 
-    public static List<BlockPos> getNearPoses(net.minecraft.world.World world, net.minecraft.util.math.BlockPos[] blockPoses) {
+    public static List<BlockPos> getNearPoses(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos[] blockPoses) {
         return getNearPoses(World.of(world),
                 Arrays.stream(blockPoses).map(BlockPos::of).toArray(BlockPos[]::new));
     }
 
-    public static List<EMCStorageBlockEntity> getNearEMCStorages(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos) {
+    public static List<EMCStorageBlockEntity> getNearEMCStorages(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos) {
         return getNearEMCStorages(World.of(world), BlockPos.of(pos));
     }
 }

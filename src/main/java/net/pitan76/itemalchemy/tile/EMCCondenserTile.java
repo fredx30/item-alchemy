@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.tile;
 
 import net.pitan76.itemalchemy.util.TileUtils;
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.text.Text;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.util.ItemUtils;
 import net.pitan76.itemalchemy.ItemAlchemy;
@@ -196,7 +196,7 @@ public class EMCCondenserTile extends EMCStorageBlockEntity implements ExtendBlo
     }
 
     @Override
-    public net.minecraft.item.ItemStack getStack(int slot) {
+    public net.minecraft.world.item.ItemStack getStack(int slot) {
         // slot 0 is the target, a ghost copy: it must not drop when the block is broken
         if (slot == 0 && TileUtils.isBlockGone(this)) return ItemStackUtil.empty();
         return IInventory.super.getStack(slot);
@@ -218,12 +218,12 @@ public class EMCCondenserTile extends EMCStorageBlockEntity implements ExtendBlo
 
     @Override
     @Nullable
-    public ScreenHandler createMenu(CreateMenuEvent e) {
+    public AbstractContainerMenu createMenu(CreateMenuEvent e) {
         return new EMCCondenserScreenHandler(e, this, InventoryWrapper.of(this), getTargetStack());
     }
 
     @Override
-    public Text getDisplayName(DisplayNameArgs args) {
+    public Component getDisplayName(DisplayNameArgs args) {
         return TextUtil.translatable("block.itemalchemy.emc_condenser");
     }
 

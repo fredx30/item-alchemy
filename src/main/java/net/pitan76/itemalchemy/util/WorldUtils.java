@@ -40,7 +40,7 @@ public class WorldUtils {
         return blocks;
     }
 
-    public static List<net.minecraft.util.math.BlockPos> getTargetBlocks(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos, int range, boolean isHeightScan, boolean isSameBlock) {
+    public static List<net.minecraft.core.BlockPos> getTargetBlocks(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos, int range, boolean isHeightScan, boolean isSameBlock) {
         return getTargetBlocks(World.of(world), BlockPos.of(pos), range, isHeightScan, isSameBlock).stream().map(BlockPos::toMinecraft).collect(Collectors.toList());
     }
 }

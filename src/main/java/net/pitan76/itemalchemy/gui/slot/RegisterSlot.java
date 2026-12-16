@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.gui.slot;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.gui.inventory.RegisterInventory;
 import net.pitan76.itemalchemy.item.ILearnableItem;

@@ -12,7 +12,7 @@ public abstract class EMCStorageBlockEntity extends CompatBlockEntity {
     public long storedEMC = 0;
     public boolean isActive = false;
 
-    public EMCStorageBlockEntity(BlockEntityTypeWrapper type, net.minecraft.util.math.BlockPos pos, net.minecraft.block.BlockState state) {
+    public EMCStorageBlockEntity(BlockEntityTypeWrapper type, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
         super(type.get(), pos, state);
     }
 

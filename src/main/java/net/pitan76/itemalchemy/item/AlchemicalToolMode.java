@@ -13,7 +13,7 @@ public interface AlchemicalToolMode {
         return "modechange";
     }
 
-    default int getMode(net.minecraft.item.ItemStack stack) {
+    default int getMode(net.minecraft.world.item.ItemStack stack) {
         return getMode(ItemStack.of(stack));
     }
 
@@ -30,7 +30,7 @@ public interface AlchemicalToolMode {
         return nbt.getInt(modeKey);
     }
 
-    default void setMode(net.minecraft.item.ItemStack stack, int mode) {
+    default void setMode(net.minecraft.world.item.ItemStack stack, int mode) {
         setMode(ItemStack.of(stack), mode);
     }
 
@@ -43,7 +43,7 @@ public interface AlchemicalToolMode {
         stack.putCustomNbt("itemalchemy", nbt);
     }
 
-    default void incrementMode(net.minecraft.item.ItemStack stack) {
+    default void incrementMode(net.minecraft.world.item.ItemStack stack) {
         incrementMode(ItemStack.of(stack));
     }
 

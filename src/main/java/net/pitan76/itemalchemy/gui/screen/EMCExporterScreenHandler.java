@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.gui.screen;
 
 import net.pitan76.itemalchemy.util.MenuUtils;
-import net.minecraft.item.ItemStack;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.Slot;
 import net.pitan76.itemalchemy.gui.slot.FilterSlot;
 import net.pitan76.itemalchemy.tile.EMCExporterTile;
 import net.pitan76.mcpitanlib.api.entity.Player;
