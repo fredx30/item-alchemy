@@ -222,11 +222,6 @@ public class PhilosopherStone extends CompatItem implements FixedRecipeRemainder
     }
 
     @Override
-    public ItemStack getRecipeRemainder(ItemStack stack) {
-        return getFixedRecipeRemainder(stack);
-    }
-
-    @Override
     public boolean hasRecipeRemainder(Dummy dummy) {
         return true;
     }

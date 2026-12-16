@@ -130,10 +130,10 @@ public class AEGUTile extends CompatBlockEntity implements ExtendBlockEntityTick
     }
 
     @Override
-    public int size() {
+    public int getContainerSize() {
         // this only proxies the condenser next to it: breaking the AEGU must not drop the condenser's contents
         if (TileUtils.isBlockGone(this)) return 0;
-        return getNearEMCCondenser().map(EMCCondenserTile::size).orElse(0);
+        return getNearEMCCondenser().map(EMCCondenserTile::getContainerSize).orElse(0);
     }
 
     @Override
@@ -142,32 +142,32 @@ public class AEGUTile extends CompatBlockEntity implements ExtendBlockEntityTick
     }
 
     @Override
-    public ItemStack getStack(int slot) {
-        return getNearEMCCondenser().map(tile -> tile.getStack(slot)).orElse(ItemStack.EMPTY);
+    public ItemStack getItem(int slot) {
+        return getNearEMCCondenser().map(tile -> tile.getItem(slot)).orElse(ItemStack.EMPTY);
     }
 
     @Override
-    public ItemStack removeStack(int slot, int amount) {
-        return getNearEMCCondenser().map(tile -> tile.removeStack(slot, amount)).orElse(ItemStack.EMPTY);
+    public ItemStack removeItem(int slot, int amount) {
+        return getNearEMCCondenser().map(tile -> tile.removeItem(slot, amount)).orElse(ItemStack.EMPTY);
     }
 
     @Override
-    public ItemStack removeStack(int slot) {
-        return getNearEMCCondenser().map(tile -> tile.removeStack(slot)).orElse(ItemStack.EMPTY);
+    public ItemStack removeItemNoUpdate(int slot) {
+        return getNearEMCCondenser().map(tile -> tile.removeItemNoUpdate(slot)).orElse(ItemStack.EMPTY);
     }
 
     @Override
-    public void setStack(int slot, ItemStack stack) {
-        getNearEMCCondenser().ifPresent(tile -> tile.setStack(slot, stack));
+    public void setItem(int slot, ItemStack stack) {
+        getNearEMCCondenser().ifPresent(tile -> tile.setItem(slot, stack));
     }
 
     @Override
-    public boolean canPlayerUse(Player player) {
-        return getNearEMCCondenser().map(tile -> tile.canPlayerUse(player)).orElse(false);
+    public boolean stillValid(Player player) {
+        return getNearEMCCondenser().map(tile -> tile.stillValid(player)).orElse(false);
     }
 
     @Override
-    public void clear() {
-        getNearEMCCondenser().ifPresent(EMCCondenserTile::clear);
+    public void clearContent() {
+        getNearEMCCondenser().ifPresent(EMCCondenserTile::clearContent);
     }
 }

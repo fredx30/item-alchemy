@@ -230,10 +230,10 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack getStack(int slot) {
+    public net.minecraft.world.item.ItemStack getItem(int slot) {
         // slot 1 is the target, a ghost copy: it must not drop when the block is broken
         if (slot == 1 && TileUtils.isBlockGone(this)) return ItemStackUtil.empty();
-        return IInventory.super.getStack(slot);
+        return IInventory.super.getItem(slot);
     }
 
     @Override

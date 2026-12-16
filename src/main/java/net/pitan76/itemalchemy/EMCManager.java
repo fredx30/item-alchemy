@@ -203,7 +203,7 @@ public class EMCManager {
         if (outStack == null) return false;
         if (!contains(outStack.getItem())) {
             long totalEmc = 0;
-            for (net.minecraft.recipe.Ingredient rawIngredient : recipe.getInputs()) {
+            for (net.minecraft.world.item.crafting.Ingredient rawIngredient : recipe.getInputs()) {
                 Ingredient ingredient = Ingredient.of(rawIngredient);
                 ItemStack[] stacks = ingredient.getMatchingStacks();
                 if (stacks.length > 0) {

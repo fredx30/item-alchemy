@@ -27,7 +27,7 @@ public class RepairTalisman extends AlchemicalItem {
         if (WorldUtil.getTime(e.world) % REPAIR_INTERVAL != 0) return;
 
         // Scan player inventory for damaged items
-        for (int i = 0; i < player.getInventory().size(); i++) {
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventoryAsM().callGetStackAsMidohra(i);
             if (stack.isEmpty()) continue;
             if (!ItemStackUtil.isDamageable(stack.toMinecraft())) continue;

@@ -14,8 +14,8 @@ public class FilterSlot extends CompatibleSlot {
     }
 
     @Override
-    public boolean canInsert(ItemStack stack) {
-        return EMCManager.get(stack) != 0 && !ItemStackUtil.isEmpty(stack);
+    public boolean canInsert(net.pitan76.mcpitanlib.midohra.item.ItemStack stack) {
+        return EMCManager.get(stack) != 0 && !stack.isEmpty();
     }
 
     @Override

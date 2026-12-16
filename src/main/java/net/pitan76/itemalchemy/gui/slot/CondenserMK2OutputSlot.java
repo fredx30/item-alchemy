@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.gui.slot;
 
 import net.minecraft.world.Container;
-import net.minecraft.world.item.ItemStack;
+import net.pitan76.mcpitanlib.midohra.item.ItemStack;
 import net.pitan76.mcpitanlib.api.gui.slot.CompatibleSlot;
 
 public class CondenserMK2OutputSlot extends CompatibleSlot {

@@ -17,7 +17,9 @@ sourceSets {
     main {
         java {
             srcDirs = ["$rootDir/src/main/java"]
+            srcDir "src/main/java"
             include "net/pitan76/itemalchemy/FabricMain.java"
+            include "net/pitan76/itemalchemy/compat/TransferApiCompat.java"
         }
         resources {
             srcDirs = ["$rootDir/src/main/resources"]

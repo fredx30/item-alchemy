@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.pitan76.itemalchemy.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NetworkPayloadRegistryMixin",
+    "RegistryDataLoaderMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

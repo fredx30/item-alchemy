@@ -72,7 +72,7 @@ public class EMCCollector extends CompatBlock implements ExtendBlockEntityProvid
         BlockEntity blockEntity = e.getBlockEntity();
         if (blockEntity instanceof Container) {
             Container inventory = (Container) blockEntity;
-            inventory.setStack(1, ItemStackUtil.empty());
+            inventory.setItem(1, ItemStackUtil.empty());
             ItemScattererUtil.spawn(world, pos, inventory);
             e.updateComparators();
         }

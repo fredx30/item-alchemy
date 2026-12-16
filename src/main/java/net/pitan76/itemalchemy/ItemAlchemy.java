@@ -1,7 +1,5 @@
 package net.pitan76.itemalchemy;
 
-import net.pitan76.mcpitanlib.api.util.PlatformUtil;
-import net.pitan76.itemalchemy.compat.TransferApiCompat;
 import net.pitan76.itemalchemy.block.Blocks;
 import net.pitan76.itemalchemy.command.ItemAlchemyCommand;
 import net.pitan76.itemalchemy.config.ItemAlchemyConfig;
@@ -67,8 +65,6 @@ public class ItemAlchemy extends CommonModInitializer {
         EMCManager.registerEMCGenerator(EMCGenerators.CRAFTING, EMCGenerators.STONECUTTING, EMCGenerators.SMELTING);
 
         EventRegistry.ServerLifecycle.serverStarted(EMCManager::init);
-        if (PlatformUtil.isModLoaded("fabric-transfer-api-v1"))
-            EventRegistry.ServerLifecycle.serverStarting(server -> TransferApiCompat.register());
 
         EventRegistry.ServerConnection.join((p) -> {
             if (p == null) return;
@@ -117,6 +113,11 @@ public class ItemAlchemy extends CommonModInitializer {
         // Registry commands
         CommandRegistry.register("itemalchemy", new ItemAlchemyCommand());
 
+        registerFuels();
+    }
+
+    /** NeoForge overrides this: MCPitanLib's fuel registration throws NoSuchMethodError there. */
+    protected void registerFuels() {
         registry2.registerFuel(() -> Items.ALCHEMICAL_FUEL.get(), 200 * 16);
         registry2.registerFuel(() -> Items.MOBIUS_FUEL.get(), 200 * 64);
         registry2.registerFuel(() -> Items.AETERNALIS_FUEL.get(), 200 * 128);

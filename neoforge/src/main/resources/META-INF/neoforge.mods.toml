@@ -7,10 +7,13 @@ issueTrackerURL = "https://github.com/Pitan76/item-alchemy/issues"
 modId = "itemalchemy"
 version = "${version}"
 displayName = "Item Alchemy"
-logoFile = "assets/itemalchemy/logo.png"
+bannerFile = "assets/itemalchemy/logo.png"
 authors = "Pitan"
 credits = "OffsetMonkey538, 54sda, mymai1208, Murderman25, anthonymendez, mikkelchokolate"
 description = '''An EMC system like ProjectE: equivalent exchange of items.'''
+
+[[mixins]]
+config = "itemalchemy.neoforge.mixins.json"
 
 [[dependencies.itemalchemy]]
 modId = "neoforge"

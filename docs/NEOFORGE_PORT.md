@@ -62,22 +62,57 @@ Versions: Minecraft 26.3, Java 25, NeoForge 26.3.0.119 (what Copperline runs), F
       `PacketByteBuf`, `Player`), the file keeps it, or uses the fully qualified Mojang name
 - Result: `:common:compileJava` went from 583 errors to 45 errors in 16 files
 
-### 3. Remaining compile errors: about half a day
+### 3. Remaining compile errors: done
+- [x] Container methods renamed to Mojang names; slot `canInsert` takes MCPitanLib's `ItemStack`
+- [x] `getRecipeRemainder` override removed: MCPitanLib 26.3 handles `FixedRecipeRemainderItem` itself
+- [x] `TransferApiCompat` moved to the `fabric` module, registered from `FabricMain`. NeoForge needs no
+      counterpart: it exposes no item capability for a modded container unless the mod registers one,
+      so pipes cannot touch the EMC Exporter (hoppers use `removeItem` and pay)
+- [x] `NeoForgeMain` moved to `net.pitan76.itemalchemy.neoforge`: dev runs load `common` as its own
+      module, which cannot share a package
+- [x] Both jars build: `./gradlew :fabric:build :neoforge:build`
 
-| Errors | Where | Fix |
-|---|---|---|
-| Container methods under Yarn names: `getStack`, `setStack`, `removeStack`, `size`, `canPlayerUse`, `clear` | `tile/AEGUTile` (implements `Container` itself), `gui/inventory/ExtractInventory`, `gui/inventory/RegisterInventory`, `tile/EMCCollectorTile`, `tile/EMCCondenserTile`, `tile/EMCExporterTile`, `block/EMCCollector`, `block/EMCCondenser`, `item/RepairTalisman` | Mojang names: `getItem`, `setItem`, `removeItem`, `removeItemNoUpdate`, `getContainerSize`, `stillValid`, `clearContent`. Prefer MCPitanLib's wrappers where they exist, so the code stays loader- and version-neutral. |
-| Slot overrides that no longer override anything (`canInsert`, ...) | `gui/slot/CondenserMK2InputSlot`, `CondenserMK2OutputSlot`, `FilterSlot`, `RegisterSlot`, `item/PhilosopherStone` | MCPitanLib's 26.3 slot API: override its compat methods (some now take MCPitanLib's own `midohra.item.ItemStack`). |
-| `net.minecraft.recipe.Ingredient` | `EMCManager:206` | `net.minecraft.world.item.crafting.Ingredient`, or go through MCPitanLib's `Ingredient` wrapper only. |
-| Fabric Transfer API | `compat/TransferApiCompat` (from the EMC Exporter pipe fix in #1) | Move to the `fabric` module. Add a NeoForge counterpart that registers an empty item handler capability for the EMC Exporter, so pipes cannot extract without paying EMC. Call it through an Architectury `@ExpectPlatform` or a small platform interface. |
+### 4. Testing in game: server and client start done, play testing open
 
-Then build both jars: `./gradlew :fabric:build :neoforge:build`.
+Checked on a production NeoForge 26.3.0.119 server, alone and with Copperline's server-side mods
+(without Sodium, Iris and JourneyMap), and on a Fabric 26.3 server: startup, every block placing and
+ticking, alchemical fuel in a furnace, an alchemical recipe in a crafter (the stone is returned).
+On NeoForge alone also: EMC values derived from recipes, block data surviving a restart,
+`/itemalchemy reloademc`.
 
-### 4. Testing in game: 1 to 2 days
+Client, in the full Copperline pack: joins a singleplayer world with every block placed, the blocks
+render, the pedestal shows its item, and packets arrive in both directions (EMC values reach the
+client). No screen, item use or keybind has been tried.
+
+The server tests missed two client failures: `ItemAlchemyClient.init` fetched registered objects in
+the mod constructor, and every packet was dropped (below).
+
+Four MCPitanLib 4.0.9 bugs on NeoForge, worked around or avoided here (worth reporting upstream):
+- Fuel registration throws `NoSuchMethodError` (wrong `Supplier` type); `NeoForgeMain` overrides
+  `registerFuels()`.
+- Its resource manager capture hooks the wrong `RegistryDataLoader.load`, so dynamic recipe
+  managers get null; `neoforge/.../mixin/RegistryDataLoaderMixin` supplies it.
+- It passes NeoForge's `playBidirectional` the client and server handlers in the wrong order, so
+  every packet reaches an empty handler; `neoforge/.../mixin/NetworkPayloadRegistryMixin` picks the
+  handler by direction.
+- In dev environments it always runs its `ExampleMod`, which crashes.
+
+Also broken in the same library but unused here: `PlatformUtil.getEnv`, `BlockColorEvent`'s render
+data and `AttackEntityEventRegistry.register`.
+
 Run the NeoForge jar in the Copperline pack, and the Fabric jar on Fabric 26.3 as a regression
 check.
 
-- [ ] Starts on a dedicated server and a client; no missing classes, no `@OnlyIn` crashes
+`:neoforge:runServer` and `runClient` do not work: in a dev environment MCPitanLib 4.0.9 always
+runs its own `ExampleMod`, which fails on 26.3 ("The registry is not registered yet"). Test with a
+production install of NeoForge instead.
+
+On NeoForge, check that pipes can or cannot use the machines as expected: without registered
+capabilities they cannot reach any Item Alchemy inventory, while on Fabric they can (all but the
+EMC Exporter).
+
+- [x] Starts on a dedicated server
+- [x] Starts on a client; no missing classes, no `@OnlyIn` crashes
 - [ ] Every block and item registers, with models and textures
 - [ ] Every GUI opens and works: Alchemy Table, Alchemy Chest, condensers, collector, battery,
       importer and exporter, AEGU
@@ -89,9 +124,9 @@ check.
 - [ ] No conflicts with the other Copperline mods (Powah, RFTools Power, Energized Power)
 
 ### 5. Into Copperline
-- [ ] Copperline's `build-mrpack.ps1` only downloads mods from Modrinth, so it needs a way to
-      include this locally built jar plus MCPitanLib (on Modrinth as `mcpitanlibarch`)
-- [ ] Pin the `mods-src/item-alchemy` submodule in Copperline to the tested commit
+- [x] Copperline's `pack.json` includes the locally built jar (`localMods`) and MCPitanLib
+      (`mcpitanlibarch`)
+- [x] Pin the `mods-src/item-alchemy` submodule in Copperline to the tested commit
 
 ## Upstream merges
 

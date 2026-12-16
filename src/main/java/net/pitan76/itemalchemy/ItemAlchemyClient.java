@@ -4,7 +4,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.pitan76.itemalchemy.block.Blocks;
 import net.pitan76.itemalchemy.client.model.DarkMatterArmorModel;
 import net.pitan76.itemalchemy.client.model.RedMatterArmorModel;
 import net.pitan76.itemalchemy.client.renderer.BlockRenderer;
@@ -62,10 +61,7 @@ public class ItemAlchemyClient {
         CompatRegistryClient.registerScreen(ItemAlchemy.MOD_ID, ScreenHandlers.EMC_EXPORTER, EMCExporterScreen::new);
         CompatRegistryClient.registerScreen(ItemAlchemy.MOD_ID, ScreenHandlers.EMC_BATTERY, EMCBatteryScreen::new);
 
-        CompatRegistryClient.registerCutoutBlock(Blocks.EMC_CABLE.get());
-        CompatRegistryClient.registerCutoutBlock(Blocks.INTERDICTION_TORCH.get());
-
-        CompatRegistryClient.registerCompatBlockEntityRenderer(Tiles.DM_PEDESTAL.get(), DMPedestalBlockEntityRenderer::new);
+        CompatRegistryClient.registerCompatBlockEntityRenderer(() -> Tiles.DM_PEDESTAL.get(), DMPedestalBlockEntityRenderer::new);
 
         WorldRenderRegistry.registerWorldRenderBeforeBlockOutline(new BlockRenderer());
 

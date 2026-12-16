@@ -135,7 +135,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public net.minecraft.world.item.ItemStack removeStack(int slot, int count) {
+    public net.minecraft.world.item.ItemStack removeItem(int slot, int count) {
         // hand out only what the team can pay for, and charge exactly what is handed out
         if (slot < 0 || slot >= filter.size() || count <= 0) return ItemStackUtil.empty();
         java.util.Optional<TeamState> team = getTeamState();
@@ -159,7 +159,7 @@ public class EMCExporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public void setStack(int slot, net.minecraft.world.item.ItemStack stack) {
+    public void setItem(int slot, net.minecraft.world.item.ItemStack stack) {
         // the slots are virtual (getItems() is rebuilt on every call): writing to them only deleted the item
     }
 
