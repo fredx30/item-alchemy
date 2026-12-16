@@ -1,5 +1,6 @@
 package net.pitan76.itemalchemy.tile;
 
+import net.pitan76.itemalchemy.util.TileUtils;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.text.Text;
 import net.pitan76.itemalchemy.ItemAlchemy;
@@ -83,6 +84,7 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     public void tick(TileTickEvent<EMCCollectorTile> e) {
         World world = e.getMidohraWorld();
         if (e.isClient()) return;
+        markDirtyIfEMCChanged();
 
         if (maxEMC == -1)
             maxEMC = ((EMCCollector) e.state.getBlock()).maxEMC;
@@ -133,7 +135,7 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
                             inventory.getAsMidohra(index).decrement(1);
                             stack.setCount(1);
                             inventory.set(nextIndex, stack);
-                        } else if (nextStack.getItem() == stack.getItem() && nextStack.getCount() < nextStack.getMaxCount()) {
+                        } else if (nextStack.getItem().get() == stack.getItem().get() && nextStack.getCount() < nextStack.getMaxCount()) {
                             inventory.getAsMidohra(index).decrement(1);
                             nextStack.increment(1);
                         }
@@ -186,7 +188,8 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     public ItemStack convertStack(ItemStack stack, boolean test) {
         net.pitan76.mcpitanlib.midohra.item.ItemStack inputStack = inventory.getAsMidohra(1);
 
-        if (!inventory.getAsMidohra(1).isEmpty() && inputStack.getItem() == stack.getItem()) return ItemStack.EMPTY;
+        // getItem() returns a new ItemWrapper on every call, so compare the wrapped items
+        if (!inventory.getAsMidohra(1).isEmpty() && inputStack.getItem().get() == stack.getItem().get()) return ItemStack.EMPTY;
 
         if (stack.getItem().equals(MCItems.COAL)) {
             if (storedEMC >= 16 || test) {
@@ -227,10 +230,19 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     }
 
     @Override
+    public net.minecraft.item.ItemStack getStack(int slot) {
+        // slot 1 is the target, a ghost copy: it must not drop when the block is broken
+        if (slot == 1 && TileUtils.isBlockGone(this)) return ItemStackUtil.empty();
+        return IInventory.super.getStack(slot);
+    }
+
+    @Override
     public int[] getAvailableSlots(AvailableSlotsArgs args) {
-        int[] result = new int[getItems().size()];
-        for (int i = 0; i < result.length; i++) {
-            result[i] = i;
+        // slot 1 is the target, a one-item ghost copy: hoppers must not pull it
+        int[] result = new int[getItems().size() - 1];
+        for (int i = 0, j = 0; i < getItems().size(); i++) {
+            if (i == 1) continue;
+            result[j++] = i;
         }
         return result;
     }
