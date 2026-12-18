@@ -27,5 +27,14 @@
   "c:bauxite_ores": 256,
   "c:aluminum_ingots": 512,
   "c:aluminum_ores": 512,
-  "c:aluminum_dusts": 512
+  "c:aluminum_dusts": 512,
+  "c:raw_materials/tin": 192,
+  "c:ores/tin": 192,
+  "c:ingots/tin": 192,
+  "c:dusts/tin": 192,
+  "c:plates/tin": 192,
+  "c:wires/tin": 64,
+  "c:nuggets/tin": 21,
+  "c:storage_blocks/tin": 1728,
+  "c:storage_blocks/raw_tin": 1728
 }
