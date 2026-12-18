@@ -134,7 +134,12 @@ public class ItemAlchemyClient {
             emc = 0;
         }
 
-        if (emc == 0) return list;
+        if (emc == 0) {
+            // Before the server's EMC map arrives every item would read "none", so say nothing then
+            if (!EMCManager.getMap().isEmpty())
+                list.add(TextUtil.literal("§eEMC: §7none"));
+            return list;
+        }
 
         list.add(TextUtil.literal("§eEMC: §r" + String.format("%,d", emc)));
 

@@ -5,7 +5,10 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.pitan76.itemalchemy.ItemAlchemy;
 import net.pitan76.itemalchemy.ItemAlchemyClient;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.pitan76.itemalchemy.item.Items;
+import net.pitan76.mcpitanlib.api.client.event.neoforge.ItemTooltipRegistryImpl;
 import net.pitan76.mcpitanlib.core.registry.neoforge.FuelRegistryImpl;
 
 /** NeoForge entrypoint; mirrors {@code FabricMain}. */
@@ -23,6 +26,9 @@ public class NeoForgeMain {
         };
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             ItemAlchemyClient.init();
+            // MCPitanLib 4.0.9 stores tooltip listeners but never subscribes its handler to the event bus,
+            // so the EMC tooltip never appeared. Remove this once MCPitanLib registers it itself, or lines repeat.
+            NeoForge.EVENT_BUS.addListener(ItemTooltipEvent.class, ItemTooltipRegistryImpl::onItemTooltip);
         }
     }
 }
