@@ -1,0 +1,12 @@
+{
+  "powah:uraninite": 256,
+  "powah:uraninite_raw": 512,
+  "powah:uraninite_ore_poor": 768,
+  "powah:deepslate_uraninite_ore_poor": 768,
+  "powah:uraninite_ore": 1280,
+  "powah:deepslate_uraninite_ore": 1280,
+  "powah:uraninite_ore_dense": 2560,
+  "powah:deepslate_uraninite_ore_dense": 2560,
+  "powah:player_aerial_pearl": 1604,
+  "powah:binding_card_dim": 152
+}

@@ -36,5 +36,8 @@
   "c:wires/tin": 64,
   "c:nuggets/tin": 21,
   "c:storage_blocks/tin": 1728,
-  "c:storage_blocks/raw_tin": 1728
+  "c:storage_blocks/raw_tin": 1728,
+  "c:dusts/iron": 256,
+  "c:dusts/gold": 2048,
+  "c:dusts/copper": 128
 }
