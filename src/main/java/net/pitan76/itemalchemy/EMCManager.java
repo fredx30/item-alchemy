@@ -165,6 +165,9 @@ public class EMCManager {
             defaultMap();
         }
 
+        // Values from the config file and the defaults are fixed; generators may lower only the rest.
+        fixedItems = new HashSet<>(map.keySet());
+
         ServerWorld world = server.getOverworld();
         setEmcFromRecipes(world);
         for (Map.Entry<String, Long> entry : getMap().entrySet()) {
@@ -202,6 +205,13 @@ public class EMCManager {
     }
 
     private static final List<IEMCGenerator> emcGenerators = new ArrayList<>();
+
+    private static Set<String> fixedItems = new HashSet<>();
+
+    /** Whether the item's EMC came from the config file or the defaults rather than a recipe. */
+    public static boolean isFixed(Item item) {
+        return fixedItems.contains(itemToId(item));
+    }
 
     public static void setEmcFromRecipes(ServerWorld world) {
         for (IEMCGenerator generator : emcGenerators) {

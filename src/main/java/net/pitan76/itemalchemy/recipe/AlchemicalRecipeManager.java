@@ -11,6 +11,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.ItemAlchemy;
+import net.pitan76.itemalchemy.emc.generator.RecipeJsonEMCGenerator;
 import net.pitan76.itemalchemy.item.Items;
 import net.pitan76.mcpitanlib.api.event.v0.event.RecipeManagerEvent;
 import net.pitan76.mcpitanlib.api.recipe.v3.CompatRecipe;
@@ -44,6 +45,7 @@ public class AlchemicalRecipeManager {
 
         // load EMC
         EMCManager.loadDefaultEMCs(event.getResourceManagerM());
+        RecipeJsonEMCGenerator.load(event.getResourceManagerM());
 
         count = 0;
 

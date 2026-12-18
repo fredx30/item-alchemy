@@ -62,7 +62,7 @@ public class ItemAlchemy extends CommonModInitializer {
         RecipeManagerRegistry.register(AlchemicalRecipeManager::new);
 
         EMCManager.registerEMCDef(new VanillaEMCDef(), new ItemAlchemyEMCDef());
-        EMCManager.registerEMCGenerator(EMCGenerators.CRAFTING, EMCGenerators.STONECUTTING, EMCGenerators.SMELTING);
+        EMCManager.registerEMCGenerator(EMCGenerators.CRAFTING, EMCGenerators.STONECUTTING, EMCGenerators.SMELTING, EMCGenerators.RECIPE_JSON);
 
         EventRegistry.ServerLifecycle.serverStarted(EMCManager::init);
 
