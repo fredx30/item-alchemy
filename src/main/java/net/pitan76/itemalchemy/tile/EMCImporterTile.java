@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.tile;
 
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.text.Text;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.util.ItemUtils;
 import net.pitan76.itemalchemy.api.EMCStorageUtil;
@@ -51,7 +51,7 @@ public class EMCImporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public net.minecraft.nbt.NbtCompound toInitialChunkDataNbt(CompatRegistryLookup registryLookup) {
+    public net.minecraft.nbt.CompoundTag toInitialChunkDataNbt(CompatRegistryLookup registryLookup) {
         NbtCompound nbt = NbtCompound.of();
         NbtCompound filterNbt = NbtCompound.of();
 
@@ -110,7 +110,7 @@ public class EMCImporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Nullable
-    public ScreenHandler createMenu(CreateMenuEvent e) {
+    public AbstractContainerMenu createMenu(CreateMenuEvent e) {
         IInventory filterInventory = () -> this.filter;
         return new EMCImporterScreenHandler(e, this, InventoryWrapper.of(this), InventoryWrapper.of(filterInventory));
     }
@@ -212,7 +212,7 @@ public class EMCImporterTile extends OwnedBlockEntity implements ExtendBlockEnti
     }
 
     @Override
-    public Text getDisplayName(DisplayNameArgs args) {
+    public Component getDisplayName(DisplayNameArgs args) {
         return TextUtil.translatable("block.itemalchemy.emc_importer");
     }
 

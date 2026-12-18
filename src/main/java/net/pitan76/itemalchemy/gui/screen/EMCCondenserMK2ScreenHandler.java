@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.gui.screen;
 
-import net.minecraft.screen.ScreenHandlerType;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.gui.slot.CondenserMK2InputSlot;
 import net.pitan76.itemalchemy.gui.slot.CondenserMK2OutputSlot;
@@ -22,7 +22,7 @@ public class EMCCondenserMK2ScreenHandler extends EMCCondenserScreenHandler {
         this(ScreenHandlers.EMC_CONDENSER_MK2, e, new CompatInventory(85), buf);
     }
 
-    public EMCCondenserMK2ScreenHandler(ScreenHandlerType<?> type, CreateMenuEvent e, ICompatInventory inventory, PacketByteBuf buf) {
+    public EMCCondenserMK2ScreenHandler(MenuType<?> type, CreateMenuEvent e, ICompatInventory inventory, PacketByteBuf buf) {
         super(type, e, inventory, buf);
     }
 
@@ -48,7 +48,7 @@ public class EMCCondenserMK2ScreenHandler extends EMCCondenserScreenHandler {
     }
 
     @Override
-    public net.minecraft.item.ItemStack quickMoveOverride(Player player, int index) {
+    public net.minecraft.world.item.ItemStack quickMoveOverride(Player player, int index) {
         Slot slot = callGetSlot(index);
         Slot targetSlot = callGetSlot(36);
 

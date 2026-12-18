@@ -21,6 +21,6 @@ public class EMCRepeater extends CompatBlock implements IUseableWrench {
     }
 
     public EMCRepeater(CompatIdentifier id) {
-        this(CompatibleBlockSettings.copy(id, net.minecraft.block.Blocks.STONE).mapColor(CompatMapColor.YELLOW).strength(2f, 7.0f));
+        this(CompatibleBlockSettings.copy(id, net.minecraft.world.level.block.Blocks.STONE).mapColor(CompatMapColor.YELLOW).strength(2f, 7.0f));
     }
 }

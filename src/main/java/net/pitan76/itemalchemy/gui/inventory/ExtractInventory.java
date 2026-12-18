@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.gui.inventory;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.data.ModState;
 import net.pitan76.itemalchemy.data.TeamState;
@@ -56,7 +56,7 @@ public class ExtractInventory extends CompatInventory {
         for (int i = 0; i < 13; i++) {
             int id_index = i + (index * 13) + notExists;
             if (keys.size() < id_index + 1) {
-                setStack(i + 64, ItemStackUtil.empty());
+                setItem(i + 64, ItemStackUtil.empty());
                 continue;
             }
             CompatIdentifier id = CompatIdentifier.of(keys.get(id_index));
@@ -67,7 +67,7 @@ public class ExtractInventory extends CompatInventory {
                 continue;
             }
             ItemStack itemStack = ItemStackUtil.create(ItemUtil.fromId(id), 1);
-            setStack(i + 64, itemStack);
+            setItem(i + 64, itemStack);
         }
         isSettingStack = false;
     }
@@ -75,16 +75,16 @@ public class ExtractInventory extends CompatInventory {
     public Map<Integer, ItemStack> definedStacks = new HashMap<>();
 
     @Override
-    public void setStack(int slot, ItemStack stack) {
+    public void setItem(int slot, ItemStack stack) {
         if (!ItemStackUtil.isEmpty(stack) && !definedStacks.containsKey(slot)) {
             //definedStack = stack.copy();
             definedStacks.put(slot, stack.copy());
-            super.setStack(slot, stack);
+            super.setItem(slot, stack);
         } else if (isSettingStack) {
-            super.setStack(slot, ItemStackUtil.empty());
+            super.setItem(slot, ItemStackUtil.empty());
         } else {
-            super.setStack(slot, stack);
+            super.setItem(slot, stack);
         }
-        super.setStack(slot, stack);
+        super.setItem(slot, stack);
     }
 }

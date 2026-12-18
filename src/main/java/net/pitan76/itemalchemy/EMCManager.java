@@ -2,8 +2,8 @@ package net.pitan76.itemalchemy;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.pitan76.easyapi.config.Config;
 import net.pitan76.easyapi.config.JsonConfig;
@@ -189,6 +189,16 @@ public class EMCManager {
                 }
             }
         }
+
+        // Tags are bound only after the data reload that read tags.json, so resolve them here.
+        for (Map.Entry<String, Long> entry : defaultTagEMCMap.entrySet()) {
+            for (Item item : ItemUtil.getInTag(CompatIdentifier.of(entry.getKey()))) {
+                String id = ItemUtil.toId(item).toString();
+                if (!map.containsKey(id)) {
+                    map.put(id, entry.getValue());
+                }
+            }
+        }
     }
 
     private static final List<IEMCGenerator> emcGenerators = new ArrayList<>();
@@ -203,7 +213,7 @@ public class EMCManager {
         if (outStack == null) return false;
         if (!contains(outStack.getItem())) {
             long totalEmc = 0;
-            for (net.minecraft.recipe.Ingredient rawIngredient : recipe.getInputs()) {
+            for (net.minecraft.world.item.crafting.Ingredient rawIngredient : recipe.getInputs()) {
                 Ingredient ingredient = Ingredient.of(rawIngredient);
                 ItemStack[] stacks = ingredient.getMatchingStacks();
                 if (stacks.length > 0) {
@@ -322,6 +332,7 @@ public class EMCManager {
     }
 
     public static Map<String, Long> defaultEMCMap = new LinkedHashMap<>();
+    public static Map<String, Long> defaultTagEMCMap = new LinkedHashMap<>();
 
     public static void loadDefaultEMCs(ResourceManager resourceManager) {
         Map<CompatIdentifier, Resource> resourceIds;
@@ -338,15 +349,9 @@ public class EMCManager {
                 HashMap<String, Long> map = gson.fromJson(json, listType);
 
                 if (resourceId.toString().endsWith("/tags.json")) {
-                    HashMap<String, Long> tempMap = gson.fromJson(json, listType);
-                    for (Map.Entry<String, Long> entry : map.entrySet()) {
-                        CompatIdentifier tagId = CompatIdentifier.of(entry.getKey());
-                        for (Item item : ItemUtil.getInTag(tagId)) {
-                            if (tempMap.containsKey(ItemUtil.toId(item).toString())) continue;
-                            tempMap.put(ItemUtil.toId(item).toString(), entry.getValue());
-                        }
-                    }
-                    map = tempMap;
+                    // Item tags are not bound yet during this reload; defaultMap() resolves them.
+                    defaultTagEMCMap.putAll(map);
+                    return;
                 }
 
                 for (Map.Entry<String, Long> entry : map.entrySet()) {

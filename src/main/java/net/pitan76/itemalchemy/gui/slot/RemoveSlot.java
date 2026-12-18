@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.gui.slot;
 
-import net.minecraft.inventory.Inventory;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.Container;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.data.ModState;
 import net.pitan76.itemalchemy.data.ServerState;
 import net.pitan76.itemalchemy.data.TeamState;
@@ -21,7 +21,7 @@ import java.util.Optional;
 public class RemoveSlot extends CompatibleSlot {
     public Player player;
 
-    public RemoveSlot(Inventory inventory, int index, int x, int y, Player player) {
+    public RemoveSlot(Container inventory, int index, int x, int y, Player player) {
         super(inventory, index, x, y);
         this.player = player;
     }

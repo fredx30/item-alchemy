@@ -20,7 +20,7 @@ public interface IArmorEffect {
         return nbt.getBoolean(EFFECT_KEY);
     }
 
-    default boolean isEffectEnabled(net.minecraft.item.ItemStack stack) {
+    default boolean isEffectEnabled(net.minecraft.world.item.ItemStack stack) {
         return isEffectEnabled(ItemStack.of(stack));
     }
 
@@ -30,7 +30,7 @@ public interface IArmorEffect {
         stack.putCustomNbt("itemalchemy", nbt);
     }
 
-    default void setEffectEnabled(net.minecraft.item.ItemStack stack, boolean enabled) {
+    default void setEffectEnabled(net.minecraft.world.item.ItemStack stack, boolean enabled) {
         setEffectEnabled(ItemStack.of(stack), enabled);
     }
 
@@ -41,7 +41,7 @@ public interface IArmorEffect {
         return enabled;
     }
 
-    default boolean toggleEffect(net.minecraft.item.ItemStack stack) {
+    default boolean toggleEffect(net.minecraft.world.item.ItemStack stack) {
         return toggleEffect(ItemStack.of(stack));
     }
 }

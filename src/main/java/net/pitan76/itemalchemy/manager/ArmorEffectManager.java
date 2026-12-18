@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.manager;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.pitan76.itemalchemy.item.DarkMatterArmor;
 import net.pitan76.itemalchemy.item.IArmorEffect;
 import net.pitan76.itemalchemy.item.RedMatterArmor;

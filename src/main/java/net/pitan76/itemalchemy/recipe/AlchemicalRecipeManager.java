@@ -3,7 +3,12 @@ package net.pitan76.itemalchemy.recipe;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.CraftingBookCategory;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.ShapelessRecipe;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.ItemAlchemy;
 import net.pitan76.itemalchemy.item.Items;
@@ -103,7 +108,11 @@ public class AlchemicalRecipeManager {
 
         CompatIdentifier id = _id("alchemical_craft/n" + count++);
 
-        CompatRecipe recipe = CompatibleRecipeEntryUtil.createShapelessAsCompatRecipe(id, "", RecipeUtil.CompatibilityCraftingRecipeCategory.MISC, ItemStackUtil.create(output), IngredientUtil.buildInput(inputs));
+        // recipes are built while the registries load, before items have their components: an ItemStack can't
+        // be created yet, so this takes a template instead of going through MCPitanLib's ItemStack helpers
+        CompatRecipe recipe = new CompatRecipe(new ShapelessRecipe(new Recipe.CommonInfo(false),
+                new CraftingRecipe.CraftingBookInfo(CraftingBookCategory.MISC, ""),
+                new ItemStackTemplate(output), IngredientUtil.buildInput(inputs)), id.toMinecraft());
         event.putRecipe(recipe);
     }
 }

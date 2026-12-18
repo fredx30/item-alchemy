@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.command;
 
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.mcpitanlib.api.command.CommandSettings;
 import net.pitan76.mcpitanlib.api.command.LiteralCommand;

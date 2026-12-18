@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.block;
 
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.pitan76.itemalchemy.item.Wrench;
 import net.pitan76.itemalchemy.tile.AEGUTile;
 import net.pitan76.itemalchemy.tile.EMCCondenserTile;
@@ -62,7 +62,7 @@ public class AEGUBlock extends CompatBlock implements ExtendBlockEntityProvider,
         return state.with(CONNECTED, isConnected);
     }
 
-    public static net.minecraft.block.BlockState setConnected(net.minecraft.block.BlockState state, boolean isConnected) {
+    public static net.minecraft.world.level.block.state.BlockState setConnected(net.minecraft.world.level.block.state.BlockState state, boolean isConnected) {
         return setConnected(BlockState.of(state), isConnected).toMinecraft();
     }
 
@@ -70,7 +70,7 @@ public class AEGUBlock extends CompatBlock implements ExtendBlockEntityProvider,
         return state.get(CONNECTED);
     }
 
-    public static boolean isConnected(net.minecraft.block.BlockState state) {
+    public static boolean isConnected(net.minecraft.world.level.block.state.BlockState state) {
         return isConnected(BlockState.of(state));
     }
 

@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.gui.screen;
 
 import net.pitan76.itemalchemy.util.MenuUtils;
-import net.minecraft.screen.slot.Slot;
+import net.minecraft.world.inventory.Slot;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.gui.slot.TargetSlot;
 import net.pitan76.itemalchemy.tile.EMCCollectorTile;
@@ -60,7 +60,7 @@ public class EMCCollectorScreenHandler extends ExtendedScreenHandler {
     }
 
     @Override
-    public net.minecraft.item.ItemStack quickMoveOverride(Player player, int index) {
+    public net.minecraft.world.item.ItemStack quickMoveOverride(Player player, int index) {
         Slot slot = ScreenHandlerUtil.getSlot(this, index);
         if (SlotUtil.hasStack(slot)) {
             ItemStack originalStack = ItemStack.of(SlotUtil.getStack(slot));

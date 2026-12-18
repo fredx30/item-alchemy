@@ -1,10 +1,9 @@
 package net.pitan76.itemalchemy;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.PacketByteBuf;
-import net.minecraft.text.Text;
-import net.pitan76.itemalchemy.block.Blocks;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.client.model.DarkMatterArmorModel;
 import net.pitan76.itemalchemy.client.model.RedMatterArmorModel;
 import net.pitan76.itemalchemy.client.renderer.BlockRenderer;
@@ -39,7 +38,7 @@ import java.util.Optional;
 import static net.pitan76.itemalchemy.ItemAlchemy._id;
 
 public class ItemAlchemyClient {
-    public static NbtCompound itemAlchemyNbt;
+    public static CompoundTag itemAlchemyNbt;
 
     public static void init() {
         ItemAlchemyConfig.initOnce();
@@ -62,16 +61,13 @@ public class ItemAlchemyClient {
         CompatRegistryClient.registerScreen(ItemAlchemy.MOD_ID, ScreenHandlers.EMC_EXPORTER, EMCExporterScreen::new);
         CompatRegistryClient.registerScreen(ItemAlchemy.MOD_ID, ScreenHandlers.EMC_BATTERY, EMCBatteryScreen::new);
 
-        CompatRegistryClient.registerCutoutBlock(Blocks.EMC_CABLE.get());
-        CompatRegistryClient.registerCutoutBlock(Blocks.INTERDICTION_TORCH.get());
-
-        CompatRegistryClient.registerCompatBlockEntityRenderer(Tiles.DM_PEDESTAL.get(), DMPedestalBlockEntityRenderer::new);
+        CompatRegistryClient.registerCompatBlockEntityRenderer(() -> Tiles.DM_PEDESTAL.get(), DMPedestalBlockEntityRenderer::new);
 
         WorldRenderRegistry.registerWorldRenderBeforeBlockOutline(new BlockRenderer());
 
         ClientNetworking.registerReceiver(_id("pedestal_sync"), (e) -> {
             BlockPos pos = PacketByteUtil.readBlockPosM(e.buf);
-            NbtCompound nbt = PacketByteUtil.readNbt(e.buf);
+            CompoundTag nbt = PacketByteUtil.readNbt(e.buf);
             World world = e.getMidohraWorld();
             if (world == null) return;
             BlockEntityWrapper be = world.getBlockEntity(pos);
@@ -89,7 +85,7 @@ public class ItemAlchemyClient {
         ClientNetworking.registerReceiver(_id("sync_emc"), (e) -> itemAlchemyNbt = PacketByteUtil.readNbt(e.buf));
 
         ClientNetworking.registerReceiver(_id("sync_emc_map"), (e) -> {
-            Map<String, Long> map = PacketByteUtil.readMap(e.buf, PacketByteUtil::readString, PacketByteBuf::readLong);
+            Map<String, Long> map = PacketByteUtil.readMap(e.buf, PacketByteUtil::readString, FriendlyByteBuf::readLong);
             if (map == null) return;
 
             EMCManager.setMap(map);
@@ -129,8 +125,8 @@ public class ItemAlchemyClient {
     }
 
     // display emc to the item's tooltip
-    public static List<Text> getEmcText(ItemStack stack) {
-        List<Text> list = new ArrayList<>();
+    public static List<Component> getEmcText(ItemStack stack) {
+        List<Component> list = new ArrayList<>();
         long emc;
         try {
             emc = EMCManager.getMap().get(EMCManager.itemToId(stack.getItem()));
@@ -138,7 +134,12 @@ public class ItemAlchemyClient {
             emc = 0;
         }
 
-        if (emc == 0) return list;
+        if (emc == 0) {
+            // Before the server's EMC map arrives every item would read "none", so say nothing then
+            if (!EMCManager.getMap().isEmpty())
+                list.add(TextUtil.literal("§eEMC: §7none"));
+            return list;
+        }
 
         list.add(TextUtil.literal("§eEMC: §r" + String.format("%,d", emc)));
 

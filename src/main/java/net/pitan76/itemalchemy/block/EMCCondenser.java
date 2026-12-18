@@ -1,12 +1,12 @@
 package net.pitan76.itemalchemy.block;
 
-import net.minecraft.block.Block;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.inventory.Inventory;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.Container;
+import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.pitan76.itemalchemy.item.Wrench;
 import net.pitan76.itemalchemy.tile.EMCCondenserTile;
 import net.pitan76.itemalchemy.tile.Tiles;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class EMCCondenser extends CompatBlock implements ExtendBlockEntityProvider, IUseableWrench {
     public static DirectionProperty FACING = CompatProperties.HORIZONTAL_FACING;
-    public static final Text TITLE = TextUtil.translatable("container.itemalchemy.emc_condenser");
+    public static final Component TITLE = TextUtil.translatable("container.itemalchemy.emc_condenser");
 
     public long maxEMC = 100000;
 
@@ -60,15 +60,15 @@ public class EMCCondenser extends CompatBlock implements ExtendBlockEntityProvid
 
     @Override
     public void onStateReplaced(StateReplacedEvent e) {
-        World world = e.world;
+        Level world = e.world;
         BlockPos pos = e.pos;
 
         if (e.isSameState()) return;
 
         BlockEntity blockEntity = WorldUtil.getBlockEntity(world, pos);
-        if (blockEntity instanceof Inventory) {
-            Inventory inventory = (Inventory) blockEntity;
-            inventory.setStack(0, ItemStackUtil.empty());
+        if (blockEntity instanceof Container) {
+            Container inventory = (Container) blockEntity;
+            inventory.setItem(0, ItemStackUtil.empty());
             ItemScattererUtil.spawn(world, pos, inventory);
             e.updateComparators();
         }
@@ -99,7 +99,7 @@ public class EMCCondenser extends CompatBlock implements ExtendBlockEntityProvid
 
     @Nullable
     @Override
-    public Text getScreenTitle() {
+    public Component getScreenTitle() {
         return TITLE;
     }
 

@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.client.screen;
 
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.text.Text;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.gui.screen.EMCCondenserScreenHandler;
 import net.pitan76.mcpitanlib.api.client.gui.screen.CompatInventoryScreen;
 import net.pitan76.mcpitanlib.api.client.render.handledscreen.DrawBackgroundArgs;
@@ -13,11 +13,11 @@ import net.pitan76.mcpitanlib.api.util.client.ScreenUtil;
 import static net.pitan76.itemalchemy.ItemAlchemy._id;
 
 public class EMCCondenserScreen extends CompatInventoryScreen<EMCCondenserScreenHandler> {
-    public PlayerInventory playerInventory;
+    public Inventory playerInventory;
 
     EMCCondenserScreenHandler screenHandler;
 
-    public EMCCondenserScreen(EMCCondenserScreenHandler handler, PlayerInventory inventory, Text title) {
+    public EMCCondenserScreen(EMCCondenserScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
         this.playerInventory = inventory;
         setBackgroundWidth(256);

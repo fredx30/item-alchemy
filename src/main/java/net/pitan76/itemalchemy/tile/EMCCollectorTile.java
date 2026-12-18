@@ -1,8 +1,8 @@
 package net.pitan76.itemalchemy.tile;
 
 import net.pitan76.itemalchemy.util.TileUtils;
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.text.Text;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.ItemAlchemy;
 import net.pitan76.itemalchemy.api.EMCStorageUtil;
 import net.pitan76.itemalchemy.block.Blocks;
@@ -76,7 +76,7 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     }
 
     @Nullable
-    public ScreenHandler createMenu(CreateMenuEvent e) {
+    public AbstractContainerMenu createMenu(CreateMenuEvent e) {
         return new EMCCollectorScreenHandler(e, this, InventoryWrapper.of(this));
     }
 
@@ -230,10 +230,10 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     }
 
     @Override
-    public net.minecraft.item.ItemStack getStack(int slot) {
+    public net.minecraft.world.item.ItemStack getItem(int slot) {
         // slot 1 is the target, a ghost copy: it must not drop when the block is broken
         if (slot == 1 && TileUtils.isBlockGone(this)) return ItemStackUtil.empty();
-        return IInventory.super.getStack(slot);
+        return IInventory.super.getItem(slot);
     }
 
     @Override
@@ -248,7 +248,7 @@ public class EMCCollectorTile extends EMCStorageBlockEntity implements ExtendBlo
     }
 
     @Override
-    public Text getDisplayName(DisplayNameArgs args) {
+    public Component getDisplayName(DisplayNameArgs args) {
         return TextUtil.translatable("block.itemalchemy.emc_collector");
     }
 

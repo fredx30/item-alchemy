@@ -1,0 +1,24 @@
+architectury {
+    common("fabric", "neoforge")
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ["$rootDir/src/main/java"]
+            // Fabric entrypoint lives here upstream; only the fabric module ships it.
+            exclude "net/pitan76/itemalchemy/FabricMain.java"
+        }
+        resources {
+            srcDirs = ["$rootDir/src/main/resources"]
+            exclude "fabric.mod.json"
+        }
+    }
+}
+
+dependencies {
+    // For @Environment, which Architectury turns into @OnlyIn on NeoForge.
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    // The common API is identical in both loader jars; compile against the Fabric one.
+    compileOnly "maven.modrinth:mcpitanlibarch:${rootProject.mcpitanlib_version}-fabric-${rootProject.minecraft_version}"
+}

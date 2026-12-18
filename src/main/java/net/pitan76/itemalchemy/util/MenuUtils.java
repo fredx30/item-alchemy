@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.util;
 
-import net.minecraft.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.pitan76.mcpitanlib.api.entity.Player;
 import net.pitan76.mcpitanlib.api.util.BlockEntityUtil;
 import net.pitan76.mcpitanlib.midohra.util.math.BlockPos;
@@ -15,8 +15,8 @@ public class MenuUtils {
     public static boolean canPlayerUse(@Nullable BlockEntity tile, Player player) {
         if (tile == null || player == null) return true;
 
-        net.minecraft.world.World world = BlockEntityUtil.getWorld(tile);
-        net.minecraft.util.math.BlockPos rawPos = BlockEntityUtil.getPos(tile);
+        net.minecraft.world.level.Level world = BlockEntityUtil.getWorld(tile);
+        net.minecraft.core.BlockPos rawPos = BlockEntityUtil.getPos(tile);
         if (BlockEntityUtil.isRemoved(tile) || world == null || BlockEntityUtil.getBlockEntity(world, rawPos) != tile)
             return false;
 

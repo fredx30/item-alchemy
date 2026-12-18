@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.gui.slot;
 
-import net.minecraft.item.ItemStack;
-import net.minecraft.screen.ScreenHandler;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.mcpitanlib.api.gui.slot.CompatibleSlot;
 import net.pitan76.mcpitanlib.api.util.ItemStackUtil;
@@ -9,13 +9,13 @@ import net.pitan76.mcpitanlib.api.util.inventory.ICompatInventory;
 
 public class FilterSlot extends CompatibleSlot {
 
-    public FilterSlot(ICompatInventory inventory, int index, int x, int y, ScreenHandler screenHandler) {
+    public FilterSlot(ICompatInventory inventory, int index, int x, int y, AbstractContainerMenu screenHandler) {
         super(inventory, index, x, y);
     }
 
     @Override
-    public boolean canInsert(ItemStack stack) {
-        return EMCManager.get(stack) != 0 && !ItemStackUtil.isEmpty(stack);
+    public boolean canInsert(net.pitan76.mcpitanlib.midohra.item.ItemStack stack) {
+        return EMCManager.get(stack) != 0 && !stack.isEmpty();
     }
 
     @Override

@@ -25,7 +25,7 @@ public class RegisterInventory extends CompatInventory {
     }
 
     @Override
-    public void setStack(int slot, net.minecraft.item.ItemStack _stack) {
+    public void setItem(int slot, net.minecraft.world.item.ItemStack _stack) {
         ItemStack stack = ItemStack.of(_stack);
         if (!stack.isEmpty()) {
 
@@ -45,7 +45,7 @@ public class RegisterInventory extends CompatInventory {
                     player.offerOrDrop(stack.copy());
                 }
 
-                super.setStack(slot, ItemStackUtil.empty());
+                super.setItem(slot, ItemStackUtil.empty());
                 return;
             }
 
@@ -101,6 +101,6 @@ public class RegisterInventory extends CompatInventory {
 
             if (consumedItem || !learning) stack = ItemStack.EMPTY;
         }
-        super.setStack(slot, stack.toMinecraft());
+        super.setItem(slot, stack.toMinecraft());
     }
 }

@@ -1,9 +1,9 @@
 package net.pitan76.itemalchemy.block;
 
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.inventory.Inventory;
-import net.minecraft.text.Text;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.Container;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.item.Wrench;
 import net.pitan76.itemalchemy.tile.EMCCollectorTile;
 import net.pitan76.itemalchemy.tile.Tiles;
@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 public class EMCCollector extends CompatBlock implements ExtendBlockEntityProvider, IUseableWrench {
     public static DirectionProperty FACING = CompatProperties.HORIZONTAL_FACING;
 
-    private static final Text TITLE = TextUtil.translatable("container.itemalchemy.emc_collector");
+    private static final Component TITLE = TextUtil.translatable("container.itemalchemy.emc_collector");
 
     public long maxEMC;
 
@@ -70,9 +70,9 @@ public class EMCCollector extends CompatBlock implements ExtendBlockEntityProvid
         if (e.isSameState()) return;
 
         BlockEntity blockEntity = e.getBlockEntity();
-        if (blockEntity instanceof Inventory) {
-            Inventory inventory = (Inventory) blockEntity;
-            inventory.setStack(1, ItemStackUtil.empty());
+        if (blockEntity instanceof Container) {
+            Container inventory = (Container) blockEntity;
+            inventory.setItem(1, ItemStackUtil.empty());
             ItemScattererUtil.spawn(world, pos, inventory);
             e.updateComparators();
         }
@@ -104,7 +104,7 @@ public class EMCCollector extends CompatBlock implements ExtendBlockEntityProvid
 
     @Nullable
     @Override
-    public Text getScreenTitle() {
+    public Component getScreenTitle() {
         return TITLE;
     }
 

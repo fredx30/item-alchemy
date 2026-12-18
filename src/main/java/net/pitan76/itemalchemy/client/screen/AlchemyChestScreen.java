@@ -1,7 +1,7 @@
 package net.pitan76.itemalchemy.client.screen;
 
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.text.Text;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.network.chat.Component;
 import net.pitan76.itemalchemy.gui.screen.AlchemyChestScreenHandler;
 import net.pitan76.mcpitanlib.api.client.gui.screen.CompatInventoryScreen;
 import net.pitan76.mcpitanlib.api.client.render.handledscreen.DrawBackgroundArgs;
@@ -12,9 +12,9 @@ import net.pitan76.mcpitanlib.api.util.TextUtil;
 import static net.pitan76.itemalchemy.ItemAlchemy._id;
 
 public class AlchemyChestScreen extends CompatInventoryScreen<AlchemyChestScreenHandler> {
-    public PlayerInventory playerInventory;
+    public Inventory playerInventory;
 
-    public AlchemyChestScreen(AlchemyChestScreenHandler handler, PlayerInventory inventory, Text title) {
+    public AlchemyChestScreen(AlchemyChestScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, TextUtil.literal(""));
 
         this.playerInventory = inventory;

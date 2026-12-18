@@ -12,7 +12,7 @@ public class TileUtils {
      * entity is removed, so this is true exactly while the contents are being dropped.
      */
     public static boolean isBlockGone(CompatBlockEntity tile) {
-        net.minecraft.world.World world = tile.callGetWorld();
+        net.minecraft.world.level.Level world = tile.callGetWorld();
         if (world == null) return false;
 
         return BlockStateUtil.getBlock(WorldUtil.getBlockState(world, tile.callGetPos()))

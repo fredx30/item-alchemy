@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.api;
 
-import net.minecraft.item.Item;
+import net.minecraft.world.item.Item;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.emc.EMCDef;
 import net.pitan76.itemalchemy.emc.generator.IEMCGenerator;

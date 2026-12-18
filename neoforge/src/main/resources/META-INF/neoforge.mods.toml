@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/Pitan76/item-alchemy/issues"
+
+[[mods]]
+modId = "itemalchemy"
+version = "${version}"
+displayName = "Item Alchemy"
+bannerFile = "assets/itemalchemy/logo.png"
+authors = "Pitan"
+credits = "OffsetMonkey538, 54sda, mymai1208, Murderman25, anthonymendez, mikkelchokolate"
+description = '''An EMC system like ProjectE: equivalent exchange of items.'''
+
+[[mixins]]
+config = "itemalchemy.neoforge.mixins.json"
+
+[[dependencies.itemalchemy]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.itemalchemy]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,26.4)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.itemalchemy]]
+modId = "mcpitanlib"
+type = "required"
+versionRange = "[4.0.8,)"
+ordering = "AFTER"
+side = "BOTH"

@@ -1,6 +1,6 @@
 package net.pitan76.itemalchemy.gui.slot;
 
-import net.minecraft.item.ItemStack;
+import net.pitan76.mcpitanlib.midohra.item.ItemStack;
 import net.pitan76.itemalchemy.EMCManager;
 import net.pitan76.itemalchemy.gui.inventory.RegisterInventory;
 import net.pitan76.itemalchemy.item.ILearnableItem;
@@ -20,6 +20,6 @@ public class RegisterSlot extends CompatibleSlot {
 
     @Override
     public boolean canInsert(ItemStack stack) {
-        return EMCManager.get(stack) != 0 || stack.getItem() instanceof ILearnableItem;
+        return EMCManager.get(stack) != 0 || stack.getItem().instanceOf(ILearnableItem.class);
     }
 }
